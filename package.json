@@ -1,0 +1,51 @@
+{
+  "name": "@wecom/cli",
+  "version": "0.1.1",
+  "description": "企业微信命令行工具 - 让人类和 AI Agent 都能在终端中操作企业微信",
+  "main": "bin/wecom.js",
+  "bin": {
+    "wecom-cli": "./bin/wecom.js"
+  },
+  "scripts": {
+    "build": "go build -o dist/wecom-cli ./cmd/wecom-cli",
+    "build:all": "npm run build:darwin-x64 && npm run build:darwin-arm64 && npm run build:linux-x64 && npm run build:win32-x64",
+    "build:darwin-x64": "GOOS=darwin GOARCH=amd64 go build -o dist/wecom-cli-darwin-x64 ./cmd/wecom-cli",
+    "build:darwin-arm64": "GOOS=darwin GOARCH=arm64 go build -o dist/wecom-cli-darwin-arm64 ./cmd/wecom-cli",
+    "build:linux-x64": "GOOS=linux GOARCH=amd64 go build -o dist/wecom-cli-linux-x64 ./cmd/wecom-cli",
+    "build:win32-x64": "GOOS=windows GOARCH=amd64 go build -o dist/wecom-cli-win32-x64.exe ./cmd/wecom-cli",
+    "test": "go test ./...",
+    "clean": "rm -rf dist/"
+  },
+  "keywords": [
+    "wecom",
+    "wechat-work",
+    "enterprise-wechat",
+    "cli",
+    "mcp",
+    "ai-agent"
+  ],
+  "author": "WeCom CLI Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "optionalDependencies": {
+    "@wecom/cli-darwin-arm64": "0.1.1",
+    "@wecom/cli-darwin-x64": "0.1.1",
+    "@wecom/cli-linux-x64": "0.1.1",
+    "@wecom/cli-win32-x64": "0.1.1"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wecom/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wecom/cli/issues"
+  },
+  "homepage": "https://github.com/wecom/cli#readme"
+}
